@@ -18,4 +18,4 @@ if [[ $password != "$confirmation" ]]; then
 fi
 
 printf '%s\n' "$password" |
-  docker compose run --rm -T --no-deps migrate create-admin --login "$1" --name "${2:-Administrator}"
+  docker compose --env-file .env run --rm -T --no-deps migrate create-admin --login "$1" --name "${2:-Administrator}"

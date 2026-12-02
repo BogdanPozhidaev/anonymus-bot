@@ -3,6 +3,7 @@ set -euo pipefail
 
 bash deploy/init.sh
 docker compose config --quiet
+docker compose --env-file .env -f infra/docker-compose.yml config --quiet
 docker compose config --format json | jq -e 'all(.services[]; has("build") | not)'
 if [[ ${1:-} == --pull ]]; then
   docker compose pull

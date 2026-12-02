@@ -31,10 +31,11 @@ To start from an unreleased checkout, clone the branch, initialize and edit
 `.env` as above, then build and start the source stack:
 
 ```bash
-docker compose -f infra/docker-compose.yml up -d --build --wait
+docker compose --env-file .env -f infra/docker-compose.yml up -d --build --wait
 ```
 
-In that stack, add `-f infra/docker-compose.yml` to later Compose commands.
+In that stack, add `--env-file .env -f infra/docker-compose.yml` to later
+Compose commands.
 For first-admin bootstrap, use
 `COMPOSE_FILE=infra/docker-compose.yml bash deploy/create-admin.sh admin`.
 
@@ -246,7 +247,7 @@ the edge container. After renewing the files validate Nginx and reload it
 with `nginx -s reload` in the edge container.
 
 To keep using the prebuilt release images with this override, use
-`docker compose -f infra/docker-compose.yml -f infra/docker-compose.images.yml -f infra/docker-compose.tls.yml up -d --wait`
+`docker compose --env-file .env -f infra/docker-compose.yml -f infra/docker-compose.images.yml -f infra/docker-compose.tls.yml up -d --wait`
 from the repository root with its generated `.env`. Use the same Compose files
 for subsequent operations on that stack.
 
