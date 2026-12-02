@@ -29,6 +29,8 @@ file pulls the pinned release images for Linux amd64 or arm64.
 
 The default panel address is `http://localhost:8080`, bound to loopback.
 To change the port, update both `PANEL_HTTP_PORT` and `PANEL_BASE_URL`.
+If Docker reports an overlapping network pool, set `AUTH_PROXY_SUBNET`,
+`AUTH_PROXY_IP_RANGE` and `AUTH_PROXY_IP` together for an unused subnet.
 For a remote host, use an SSH tunnel or configure HTTPS before granting
 remote access. A tunnel from your computer can be opened with
 `ssh -L 8080:127.0.0.1:8080 user@server`.

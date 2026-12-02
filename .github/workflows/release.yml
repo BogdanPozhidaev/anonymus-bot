@@ -53,8 +53,38 @@ jobs:
             --tag "ghcr.io/${GITHUB_REPOSITORY,,}-$IMAGE_NAME:$GITHUB_REF_NAME" \
             --file "$BUILD_CONTEXT/$DOCKERFILE" "$BUILD_CONTEXT"
 
-  release:
+  installation:
     needs: images
+    runs-on: ${{ matrix.runner }}
+    permissions:
+      contents: read
+      packages: read
+    strategy:
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    env:
+      COMPOSE_PROJECT_NAME: anonymus-release-check
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pull and install release images on an empty host
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          export ANONYMUS_IMAGE_PREFIX="ghcr.io/${GITHUB_REPOSITORY,,}"
+          export ANONYMUS_VERSION="$GITHUB_REF_NAME"
+          bash .github/scripts/check-release.sh --pull
+      - name: Remove disposable stack
+        if: always()
+        run: |
+          if [[ -f .env ]]; then
+            docker compose ps -a
+            docker compose down --volumes
+          fi
+
+  release:
+    needs: installation
     runs-on: ubuntu-latest
     permissions:
       contents: write

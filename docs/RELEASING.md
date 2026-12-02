@@ -5,7 +5,8 @@
    the README refer to the release. Wait for Infrastructure, Security, Backend,
    Bot and Frontend CI to pass for the release commit.
 2. Push an annotated tag such as `v0.1.0`. The Release workflow runs the
-   security scans, builds the four Linux amd64/arm64 images in GHCR and
+   security scans, builds the four Linux amd64/arm64 images in GHCR, and
+   verifies installation on clean runner VMs for both architectures. It
    creates a draft GitHub Release from the matching changelog section.
 3. For each newly created package, open **Package settings**, then **Change
    visibility** and select **Public**. GHCR creates packages private by default.
