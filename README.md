@@ -16,6 +16,8 @@ Anonymus Bot пересылает текст, фото и голосовые с�
 
 Нужны Linux с Docker и Docker Compose 2.24.4+, Git, Bash и OpenSSL.
 Создайте бота через [@BotFather](https://t.me/BotFather).
+Команды ниже используют опубликованный тег и готовые образы.
+[Запуск из исходников](docs/DEPLOYMENT.md#install-the-self-hosted-release)
 
 ```bash
 git clone --branch v0.1.0 https://github.com/BogdanPozhidaev/anonymus-bot.git

@@ -3,6 +3,7 @@ name: Infrastructure CI
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -23,20 +24,12 @@ jobs:
           docker build -t anonymus-ci-retention:fixture -f backend/Dockerfile.retention backend
           docker build -t anonymus-ci-panel:fixture webpanel
       - name: Install from a clean checkout and verify first login
-        run: |
-          bash deploy/init.sh
-          docker compose config --quiet
-          docker compose config --format json | jq -e 'all(.services[]; has("build") | not)'
-          docker compose up -d --wait nginx retention
-          docker compose exec -T nginx nginx -t
-          docker compose run --rm -T --no-deps migrate migrate status | grep 'dirty=false'
-          password=$(openssl rand -hex 32)
-          printf '%s\n%s\n' "$password" "$password" | bash deploy/create-admin.sh fixture-admin
-          printf '%s\n' "$password" | python3 .github/scripts/check-release-panel.py
+        run: bash .github/scripts/check-release.sh
       - name: Remove disposable stack
         if: always()
         run: |
           if [[ -f .env ]]; then
+            docker compose ps -a
             docker compose down --volumes
           fi
 

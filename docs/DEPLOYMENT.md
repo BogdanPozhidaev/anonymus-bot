@@ -27,8 +27,22 @@ encryption key. It refuses to overwrite an existing `.env` or `secrets/`.
 Keep backups of both separately from the database backup. The root Compose
 file pulls the pinned release images for Linux amd64 or arm64.
 
+To start from an unreleased checkout, clone the branch, initialize and edit
+`.env` as above, then build and start the source stack:
+
+```bash
+docker compose --env-file .env -f infra/docker-compose.yml up -d --build --wait
+```
+
+In that stack, add `--env-file .env -f infra/docker-compose.yml` to later
+Compose commands.
+For first-admin bootstrap, use
+`COMPOSE_FILE=infra/docker-compose.yml bash deploy/create-admin.sh admin`.
+
 The default panel address is `http://localhost:8080`, bound to loopback.
 To change the port, update both `PANEL_HTTP_PORT` and `PANEL_BASE_URL`.
+If Docker reports an overlapping network pool, set `AUTH_PROXY_SUBNET`,
+`AUTH_PROXY_IP_RANGE` and `AUTH_PROXY_IP` together for an unused subnet.
 For a remote host, use an SSH tunnel or configure HTTPS before granting
 remote access. A tunnel from your computer can be opened with
 `ssh -L 8080:127.0.0.1:8080 user@server`.
@@ -233,7 +247,7 @@ the edge container. After renewing the files validate Nginx and reload it
 with `nginx -s reload` in the edge container.
 
 To keep using the prebuilt release images with this override, use
-`docker compose -f infra/docker-compose.yml -f infra/docker-compose.images.yml -f infra/docker-compose.tls.yml up -d --wait`
+`docker compose --env-file .env -f infra/docker-compose.yml -f infra/docker-compose.images.yml -f infra/docker-compose.tls.yml up -d --wait`
 from the repository root with its generated `.env`. Use the same Compose files
 for subsequent operations on that stack.
 
