@@ -117,7 +117,7 @@ services:
 
   media-init:
     <<: *restricted
-    image: alpine:3.19
+    image: alpine:3.24
     user: "0:0"
     command: ["/bin/sh", "/media-permissions.sh"]
     network_mode: none
@@ -295,7 +295,7 @@ services:
     pids_limit: 64
     tmpfs:
       - /tmp:size=64m,mode=1777,nosuid,nodev,noexec
-    image: nginx:1.25-alpine
+    image: nginx:1.30-alpine
     entrypoint: ["nginx", "-g", "daemon off;"]
     restart: unless-stopped
     ports:

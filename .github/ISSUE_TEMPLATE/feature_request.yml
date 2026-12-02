@@ -1,0 +1,16 @@
+name: Предложить улучшение
+description: Идея для бота, панели или развёртывания
+body:
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Сценарий
+      description: Кто использует бота и какую задачу сейчас трудно выполнить?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Желаемый результат
+    validations:
+      required: true

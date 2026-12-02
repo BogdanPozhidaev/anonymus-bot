@@ -298,7 +298,7 @@ test.describe('administrator request transfer', () => {
     await page.getByRole('button', { name: 'Взять в работу' }).click();
     await page.getByRole('button', { name: 'Создать сессию' }).click();
     await expect(page).toHaveURL(new RegExp(`/sessions/${sessionFixture.id}$`));
-    await page.getByRole('link', { name: 'Входящие обращения', exact: true }).click();
+    await page.getByRole('navigation').getByRole('link', { name: 'Входящие обращения', exact: true }).click();
     await page.getByRole('button', { name: 'Все в работе' }).click();
     await page.getByRole('link', { name: 'Fixture request' }).click();
     await expect(page.getByText('Ответственный · Fixture admin')).toBeVisible();

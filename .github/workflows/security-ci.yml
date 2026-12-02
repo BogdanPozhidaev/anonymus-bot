@@ -1,0 +1,44 @@
+name: Security CI
+
+on:
+  push:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  secrets-and-go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.x'
+          check-latest: true
+          cache-dependency-path: |
+            backend/go.sum
+            bot/go.sum
+      - run: go install github.com/zricethezav/gitleaks/v8@v8.30.0
+      - run: gitleaks git --log-opts='--all --full-history' --redact=100 --no-banner
+      - run: go install golang.org/x/vuln/cmd/govulncheck@v1.1.4
+      - run: govulncheck ./...
+        working-directory: backend
+      - run: govulncheck ./...
+        working-directory: bot
+
+  npm:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        directory: [webpanel, webpanel/webpanel]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm audit
+        working-directory: ${{ matrix.directory }}

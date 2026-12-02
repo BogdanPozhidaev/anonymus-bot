@@ -4,6 +4,9 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   base: '/',
   plugins: [react()],
+  build: {
+    license: { fileName: 'third-party-licenses.txt' },
+  },
   server: {
     host: true,
     port: 5173,

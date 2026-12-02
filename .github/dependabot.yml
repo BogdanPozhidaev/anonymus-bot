@@ -1,0 +1,22 @@
+version: 2
+updates:
+  - package-ecosystem: gomod
+    directories: [/backend, /bot]
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directories: [/webpanel, /webpanel/webpanel]
+    schedule:
+      interval: weekly
+  - package-ecosystem: docker
+    directories: [/backend, /bot, /webpanel]
+    schedule:
+      interval: weekly
+  - package-ecosystem: docker-compose
+    directory: /infra
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

@@ -1,0 +1,22 @@
+x-backend-image: &backend-image
+  image: ${ANONYMUS_IMAGE_PREFIX:-ghcr.io/bogdanpozhidaev/anonymus-bot}-backend:${ANONYMUS_VERSION:-v0.1.0}
+
+services:
+  migrate:
+    <<: *backend-image
+    build: !reset null
+  backend:
+    <<: *backend-image
+    build: !reset null
+  bot:
+    image: ${ANONYMUS_IMAGE_PREFIX:-ghcr.io/bogdanpozhidaev/anonymus-bot}-bot:${ANONYMUS_VERSION:-v0.1.0}
+    build: !reset null
+  retention:
+    image: ${ANONYMUS_IMAGE_PREFIX:-ghcr.io/bogdanpozhidaev/anonymus-bot}-retention:${ANONYMUS_VERSION:-v0.1.0}
+    build: !reset null
+  panel:
+    image: ${ANONYMUS_IMAGE_PREFIX:-ghcr.io/bogdanpozhidaev/anonymus-bot}-panel:${ANONYMUS_VERSION:-v0.1.0}
+    build: !reset null
+  nginx:
+    ports: !override
+      - "${PANEL_HTTP_BIND:-127.0.0.1}:${PANEL_HTTP_PORT:-8080}:80"

@@ -284,7 +284,7 @@ EOF
 docker run --rm -d --name "$project-webhook-fixture" --network "${project}_webhook" --network-alias bot \
   --entrypoint nginx --user 101:101 --read-only --cap-drop ALL --tmpfs /tmp:size=8m,mode=1777 \
   --mount "type=bind,src=$host_fixture/webhook-fixture.conf,dst=/etc/nginx/webhook-fixture.conf,readonly" \
-  nginx:1.25-alpine -c /etc/nginx/webhook-fixture.conf -g 'daemon off;' >/dev/null
+  nginx:1.30-alpine -c /etc/nginx/webhook-fixture.conf -g 'daemon off;' >/dev/null
 webhook_fixture_started=1
 status=''
 for _ in {1..15}; do

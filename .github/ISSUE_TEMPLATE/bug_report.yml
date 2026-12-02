@@ -1,0 +1,22 @@
+name: Сообщить об ошибке
+description: Воспроизводимая проблема при запуске или использовании бота
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Версия
+      description: Тег релиза или SHA коммита, ОС и версия Docker Compose
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Как воспроизвести
+      description: Опишите шаги, ожидаемый и наблюдаемый результат. Используйте синтетические данные.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Журнал или скриншот
+      description: Удалите токены, пароли, QR-коды, ссылки-приглашения и содержимое переписок.

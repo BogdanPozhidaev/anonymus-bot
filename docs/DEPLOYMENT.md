@@ -5,7 +5,72 @@ The edge Nginx is the public entry point. The built panel is served at
 same origin and retain their `/api` prefix. Neither panel, backend,
 bot, PostgreSQL nor Redis has a host port in the base configuration.
 
-## Start an isolated HTTP stand
+## Install the self-hosted release
+
+On a clean Linux host, install Docker Engine with Docker Compose 2.24.4
+or later, Git, Bash and OpenSSL. Run Docker as a user with access to
+the Docker daemon. Create a dedicated bot with BotFather and keep its
+token in your local `.env`.
+
+```bash
+git clone --branch v0.1.0 https://github.com/BogdanPozhidaev/anonymus-bot.git
+cd anonymus-bot
+bash deploy/init.sh
+nano .env
+docker compose up -d --wait
+```
+
+In `.env`, set `TELEGRAM_BOT_TOKEN` to the BotFather token and set
+`PANEL_BOT_USERNAME` to the bot username without `@` to enable invite
+links. The initializer generates independent deployment credentials and an
+encryption key. It refuses to overwrite an existing `.env` or `secrets/`.
+Keep backups of both separately from the database backup. The root Compose
+file pulls the pinned release images for Linux amd64 or arm64.
+
+The default panel address is `http://localhost:8080`, bound to loopback.
+To change the port, update both `PANEL_HTTP_PORT` and `PANEL_BASE_URL`.
+For a remote host, use an SSH tunnel or configure HTTPS before granting
+remote access. A tunnel from your computer can be opened with
+`ssh -L 8080:127.0.0.1:8080 user@server`.
+
+### First sign-in
+
+```bash
+bash deploy/create-admin.sh admin 'First administrator'
+```
+
+Choose a unique password of at least 12 characters and at most 72 UTF-8 bytes.
+Open the panel and sign in with that login and password. Add the account to a
+TOTP authenticator by scanning the QR code or entering the displayed key.
+Enter its six-digit code to finish enrollment. In **Recovery codes**,
+generate and save one-time codes in a password manager. Further sign-ins
+require the authenticator code. [Operator instructions](OPERATOR_SETUP.md)
+
+### Verify the clean installation
+
+```bash
+docker compose ps -a
+docker compose run --rm -T --no-deps migrate migrate status
+curl -fsS http://127.0.0.1:8080/api/health
+```
+
+Expect application services to be running, initialization jobs to exit with
+code 0, migration status to show `dirty=false`, and the health response to
+contain `"status":"ok"`. If the bot is unhealthy, check `docker compose logs bot`.
+Run one polling instance per token. If this token previously used a webhook,
+remove its webhook before starting polling.
+
+For Telegram acceptance, sign out and back in with TOTP. Create a synthetic
+session and issue two participant invites. Open the links in separate
+Telegram accounts and verify text, photo and voice relay and panel previews.
+Record the tag, host environment and results. Then stop the fixture with
+`docker compose down`. This preserves its data volumes.
+
+For a local panel and database smoke test without Telegram credentials, use
+`docker compose up -d --wait nginx retention`. The Infrastructure CI job
+runs this scenario on a fresh runner using locally built release images.
+
+## Build an isolated HTTP stand from source
 
 Copy `infra/.env.example` to a separate environment file outside the
 repository and configure it as described in [ENV_VARS.md](ENV_VARS.md).
@@ -166,6 +231,11 @@ publishes HTTPS only, defaults to port 443, enables TLS 1.2 and 1.3 and
 sets HSTS for one day. Port 80 remains available to health checks inside
 the edge container. After renewing the files validate Nginx and reload it
 with `nginx -s reload` in the edge container.
+
+To keep using the prebuilt release images with this override, use
+`docker compose -f infra/docker-compose.yml -f infra/docker-compose.images.yml -f infra/docker-compose.tls.yml up -d --wait`
+from the repository root with its generated `.env`. Use the same Compose files
+for subsequent operations on that stack.
 
 ## Limits and configuration
 

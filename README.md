@@ -1,27 +1,41 @@
 # Anonymus Bot
 
-Anonymus Bot relays text, photos and voice between participants in a
-Telegram session. Operators manage sessions and view history in a web panel.
+[![Infrastructure CI](https://github.com/BogdanPozhidaev/anonymus-bot/actions/workflows/infra-ci.yml/badge.svg?branch=main)](https://github.com/BogdanPozhidaev/anonymus-bot/actions/workflows/infra-ci.yml)
+[![Security CI](https://github.com/BogdanPozhidaev/anonymus-bot/actions/workflows/security-ci.yml/badge.svg?branch=main)](https://github.com/BogdanPozhidaev/anonymus-bot/actions/workflows/security-ci.yml)
 
-The stack includes a Go bot and backend API, a React operator panel,
-PostgreSQL, Redis, and Nginx under Docker Compose. The project is an MVP
-with independent acceptance pending. Operators can access conversation
-content, and Telegram and the hosting infrastructure may retain metadata.
+Anonymus Bot пересылает текст, фото и голосовые сообщения между участниками
+сессии в Telegram. Операторы принимают заявки, управляют сессиями и просматривают
+историю в веб-панели. Бот и панель работают на вашем сервере.
 
-- [Documentation (English)](docs/README.md) and [документация (русский)](docs/README.ru.md)
-- [First startup, migrations and TLS](docs/DEPLOYMENT.md)
-- [Daily operation and recovery](docs/OPERATIONS.md)
-- [Architecture](docs/ARCHITECTURE.md) and [API](docs/API.md)
-- [Security](SECURITY.md) and [data handling](docs/PRIVACY_AND_DATA_HANDLING.md)
-- [Project handover](docs/PROJECT_HANDOVER.md)
+**Операторы видят содержимое переписки.** Telegram и серверная инфраструктура
+могут хранить метаданные. [Как обрабатываются данные](docs/PRIVACY_AND_DATA_HANDLING.md)
 
-For local verification use Go as declared in each module, Node.js 22 and
-Docker with Compose. Run `go test ./... -race` in `backend` and `bot`.
-In `webpanel` run `npm ci`, then `npm run lint`, `npm run typecheck` and
-`npm run build`. For the panel browser tests, install Chromium once with
-`npx playwright install chromium` and run `npm run test:e2e` from
-`webpanel`. The command builds the panel and serves it on loopback port
-4175. It uses a synthetic API inside the browser.
+![Панель оператора с синтетическими сессиями](docs/images/operator-panel.png)
 
-Backend integration tests use temporary Docker containers. These suites
-do not require the working deployment or a Telegram token.
+## Быстрый старт
+
+Нужны Linux с Docker и Docker Compose 2.24.4+, Git, Bash и OpenSSL.
+Создайте бота через [@BotFather](https://t.me/BotFather).
+
+```bash
+git clone --branch v0.1.0 https://github.com/BogdanPozhidaev/anonymus-bot.git
+cd anonymus-bot
+bash deploy/init.sh
+nano .env   # Укажите TELEGRAM_BOT_TOKEN и PANEL_BOT_USERNAME без @
+docker compose up -d --wait
+```
+
+Для первого входа выполните `bash deploy/create-admin.sh admin`, задайте пароль,
+откройте `http://localhost:8080` и отсканируйте QR-код приложением TOTP.
+[Первый вход, внешний HTTPS и диагностика](docs/DEPLOYMENT.md)
+
+## Что не готово
+
+- Независимая приёмка с отдельным Telegram-ботом и проверкой пересылки медиа ещё предстоит.
+- Публичного демо-бота нет. На скриншоте показаны синтетические данные.
+
+## Документация
+
+[По-русски](docs/README.ru.md) · [English](docs/README.md) ·
+[Эксплуатация](docs/OPERATIONS.md) · [Изменения](CHANGELOG.md) ·
+[Как помочь проекту](CONTRIBUTING.md) · [Безопасность](SECURITY.md) · [MIT](LICENSE)
