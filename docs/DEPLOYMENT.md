@@ -27,6 +27,17 @@ encryption key. It refuses to overwrite an existing `.env` or `secrets/`.
 Keep backups of both separately from the database backup. The root Compose
 file pulls the pinned release images for Linux amd64 or arm64.
 
+To start from an unreleased checkout, clone the branch, initialize and edit
+`.env` as above, then build and start the source stack:
+
+```bash
+docker compose -f infra/docker-compose.yml up -d --build --wait
+```
+
+In that stack, add `-f infra/docker-compose.yml` to later Compose commands.
+For first-admin bootstrap, use
+`COMPOSE_FILE=infra/docker-compose.yml bash deploy/create-admin.sh admin`.
+
 The default panel address is `http://localhost:8080`, bound to loopback.
 To change the port, update both `PANEL_HTTP_PORT` and `PANEL_BASE_URL`.
 If Docker reports an overlapping network pool, set `AUTH_PROXY_SUBNET`,
