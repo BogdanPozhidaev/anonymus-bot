@@ -5,7 +5,7 @@ RUN npm ci --no-audit --no-fund
 COPY . .
 RUN npm run build
 
-FROM nginx:1.30-alpine
+FROM nginx:1.31-alpine
 COPY nginx.conf /etc/nginx/nginx.conf
 COPY --chmod=755 docker-panel-config.sh /panel-entrypoint.sh
 COPY --from=build /app/dist/ /usr/share/nginx/html/
