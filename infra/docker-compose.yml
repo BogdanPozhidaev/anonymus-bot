@@ -43,7 +43,7 @@ services:
   redis:
     <<: *restricted
     cap_drop: [ALL]
-    image: redis:7-alpine
+    image: redis:8-alpine
     user: redis
     restart: unless-stopped
     cpus: 1
