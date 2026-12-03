@@ -16,7 +16,7 @@ jobs:
       ANONYMUS_VERSION: fixture
       COMPOSE_PROJECT_NAME: anonymus-ci
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build the four release images
         run: |
           docker build -t anonymus-ci-backend:fixture backend
@@ -36,7 +36,7 @@ jobs:
   images:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Validate Compose, container hardening and monitoring
         shell: bash
         env:
@@ -49,7 +49,7 @@ jobs:
       run:
         working-directory: backend
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-go@v5
         with:
           go-version-file: backend/go.mod

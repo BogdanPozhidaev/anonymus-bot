@@ -35,7 +35,7 @@ jobs:
             context: backend
             dockerfile: Dockerfile.retention
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: docker/setup-qemu-action@v3
       - uses: docker/setup-buildx-action@v3
       - name: Publish Linux images
@@ -67,7 +67,7 @@ jobs:
     env:
       COMPOSE_PROJECT_NAME: anonymus-release-check
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Pull and install release images on an empty host
         env:
           GH_TOKEN: ${{ github.token }}
@@ -91,7 +91,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Draft GitHub Release from CHANGELOG
         env:
           GH_TOKEN: ${{ github.token }}
