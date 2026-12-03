@@ -295,7 +295,7 @@ services:
     pids_limit: 64
     tmpfs:
       - /tmp:size=64m,mode=1777,nosuid,nodev,noexec
-    image: nginx:1.30-alpine
+    image: nginx:1.31-alpine
     entrypoint: ["nginx", "-g", "daemon off;"]
     restart: unless-stopped
     ports:
